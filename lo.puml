@@ -1,0 +1,283 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+
+'========================
+' USER
+'========================
+
+class User {
+  +id: UUID
+  +email: String
+  +password: String
+  +fullName: String
+  +role: UserRole
+  +phoneNumber: String
+  +profilePictureUrl: String
+  +isActive: Boolean
+  +isEmailVerified: Boolean
+  +createdAt: DateTime
+  +updatedAt: DateTime
+}
+
+'========================
+' CANDIDATE PROFILE
+'========================
+
+class CandidateProfile {
+  +id: UUID
+  +headline: String
+  +bio: Text
+  +dateOfBirth: Date
+  +country: String
+  +city: String
+  +currentJobTitle: String
+  +currentCompany: String
+  +yearsOfExperience: Integer
+  +portfolioWebsite: String
+}
+
+'========================
+' RECRUITER PROFILE
+'========================
+
+class RecruiterProfile {
+  +id: UUID
+  +companyName: String
+  +companyDescription: Text
+  +companyLogo: String
+  +websiteUrl: String
+  +companySize: String
+  +industry: String
+}
+
+'========================
+' EDUCATION
+'========================
+
+class Education {
+  +id: UUID
+  +institutionName: String
+  +degree: String
+  +fieldOfStudy: String
+  +startDate: Date
+  +endDate: Date
+}
+
+'========================
+' EXPERIENCE
+'========================
+
+class Experience {
+  +id: UUID
+  +companyName: String
+  +jobTitle: String
+  +description: Text
+  +startDate: Date
+  +endDate: Date
+}
+
+'========================
+' SKILL
+'========================
+
+class Skill {
+  +id: UUID
+  +name: String
+  +category: String
+}
+
+class CandidateSkill {
+  +id: UUID
+  +proficiencyLevel: String
+  +isVerified: Boolean
+}
+
+'========================
+' RESUME
+'========================
+
+class Resume {
+  +id: UUID
+  +fileUrl: String
+  +uploadedAt: DateTime
+  +aiSummary: Text
+}
+
+'========================
+' JOB
+'========================
+
+class Job {
+  +id: UUID
+  +title: String
+  +description: Text
+  +category: String
+  +location: String
+  +jobType: String
+  +workMode: String
+  +experienceLevel: String
+  +salaryMin: Decimal
+  +salaryMax: Decimal
+  +deadline: Date
+  +status: String
+}
+
+class JobSkill {
+  +id: UUID
+  +isRequired: Boolean
+}
+
+'========================
+' APPLICATION
+'========================
+
+class Application {
+  +id: UUID
+  +status: String
+  +appliedAt: DateTime
+  +aiMatchScore: Double
+  +feedback: Text
+}
+
+'========================
+' SAVED JOB
+'========================
+
+class SavedJob {
+  +id: UUID
+  +savedAt: DateTime
+}
+
+'========================
+' ROADMAP
+'========================
+
+class LearningRoadmap {
+  +id: UUID
+  +title: String
+  +targetRole: String
+  +generatedAt: DateTime
+}
+
+class RoadmapPhase {
+  +id: UUID
+  +phaseName: String
+  +description: Text
+  +duration: String
+}
+
+'========================
+' COURSE
+'========================
+
+class CourseRecommendation {
+  +id: UUID
+  +title: String
+  +youtubeUrl: String
+  +provider: String
+}
+
+'========================
+' MINDMAP
+'========================
+
+class MindMap {
+  +id: UUID
+  +mermaidCode: Text
+}
+
+class Note {
+  +id: UUID
+  +content: Text
+}
+
+'========================
+' HEADSHOT
+'========================
+
+class ProfessionalHeadshot {
+  +id: UUID
+  +originalImageUrl: String
+  +generatedImageUrl: String
+  +generatedAt: DateTime
+}
+
+'========================
+' INTERVIEW
+'========================
+
+class Interview {
+  +id: UUID
+  +scheduledDateTime: DateTime
+  +meetingRoomId: String
+  +status: String
+}
+
+'========================
+' LIVEKIT SESSION
+'========================
+
+class VideoSession {
+  +id: UUID
+  +roomName: String
+  +token: String
+  +createdAt: DateTime
+}
+
+'========================
+' NOTIFICATION
+'========================
+
+class Notification {
+  +id: UUID
+  +title: String
+  +message: Text
+  +isRead: Boolean
+  +createdAt: DateTime
+}
+
+'========================
+' RELATIONSHIPS
+'========================
+
+User "1" -- "0..1" CandidateProfile
+User "1" -- "0..1" RecruiterProfile
+
+CandidateProfile "1" -- "0..*" Education
+CandidateProfile "1" -- "0..*" Experience
+
+CandidateProfile "1" -- "0..*" CandidateSkill
+Skill "1" -- "0..*" CandidateSkill
+
+CandidateProfile "1" -- "0..*" Resume
+
+RecruiterProfile "1" -- "0..*" Job
+
+Job "1" -- "0..*" JobSkill
+Skill "1" -- "0..*" JobSkill
+
+CandidateProfile "1" -- "0..*" Application
+Job "1" -- "0..*" Application
+
+CandidateProfile "1" -- "0..*" SavedJob
+Job "1" -- "0..*" SavedJob
+
+CandidateProfile "1" -- "0..*" LearningRoadmap
+
+LearningRoadmap "1" -- "1..*" RoadmapPhase
+
+RoadmapPhase "1" -- "0..*" CourseRecommendation
+
+RoadmapPhase "1" -- "0..1" MindMap
+RoadmapPhase "1" -- "0..1" Note
+
+CandidateProfile "1" -- "0..*" ProfessionalHeadshot
+
+Application "1" -- "0..1" Interview
+
+Interview "1" -- "1" VideoSession
+
+User "1" -- "0..*" Notification
+
+@enduml
